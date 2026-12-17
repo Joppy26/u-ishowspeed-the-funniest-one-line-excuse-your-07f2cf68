@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Write the one-line entry for the umbrella excuse competition."""
+"""Write one funny line: the excuse an umbrella gave for vanishing in the rain."""
 
 import os
 import sys
 from pathlib import Path
 
-ENTRY = "I didn't vanish, I quit: you only called when it poured, forced me open, let the wind flip my ribs inside out, then left me dripping in a taxi."
+ENTRY = "I didn't vanish, I resigned: you only call me when you're getting wet, then shove me dripping into a closet like a bad decision."
 
 
 def main() -> None:
-    output = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    path = Path(output)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(ENTRY + "\n", encoding="utf-8")
+    if len(sys.argv) > 1:
+        output = Path(sys.argv[1])
+    elif os.environ.get("ENTRY_OUTPUT"):
+        output = Path(os.environ["ENTRY_OUTPUT"])
+    else:
+        output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
